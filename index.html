@@ -211,6 +211,14 @@ function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 function load(){try{var r=localStorage.getItem(KEY);if(r){var o=JSON.parse(r);if(o&&o.customers)return o;}}catch(e){}return null;}
 function customer(id){for(var i=0;i<S.customers.length;i++){if(S.customers[i].id===id)return S.customers[i];}return null;}
 function owed(){var t=0;S.customers.forEach(function(c){if(c.balance>0)t+=c.balance;});return round2(t);}
+
+function debtCount(n){
+  if(!n)return 'مفيش حد عليه فلوس';
+  if(n===1)return 'زبون واحد عليه فلوس';
+  if(n===2)return 'زبونين عليهم فلوس';
+  if(n<=10)return num(n)+' زباين عليهم فلوس';
+  return num(n)+' زبون عليهم فلوس';
+}
 function dateStr(ts){
   try{return new Date(ts).toLocaleDateString('ar-EG',{day:'numeric',month:'short'});}catch(e){return '';}
 }
@@ -470,7 +478,7 @@ function debtsView(){
   }
   return header(S.shop.name,'الديون')+
   '<main>'+
-    '<div class="hero"><div class="lbl">إجمالي اللي عند الناس</div><div class="val">'+num(owed())+' <small>ج.م</small></div><div class="sub">'+list.length+' زبون عليهم فلوس</div></div>'+
+    '<div class="hero"><div class="lbl">إجمالي اللي عند الناس</div><div class="val">'+num(owed())+' <small>ج.م</small></div><div class="sub">'+debtCount(list.length)</div></div>'+
     '<div class="sec-title"><h2>مرتبين من الأكبر</h2></div>'+
     rows+
   '</main>'+tabs();
